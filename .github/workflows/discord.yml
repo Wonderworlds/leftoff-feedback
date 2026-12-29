@@ -1,0 +1,27 @@
+name: Discord
+
+on:
+  issues:
+    types: [labeled, closed]
+  release:
+    types: [released]
+
+permissions:
+  contents: read
+
+jobs:
+  tell:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.5
+      - run: bun .github/discord/relay.js
+        env:
+          DISCORD_ANNOUNCEMENTS: ${{ secrets.DISCORD_ANNOUNCEMENTS }}
+          DISCORD_JOURNAL: ${{ secrets.DISCORD_JOURNAL }}
+          DISCORD_RELEASE_ROLE: ${{ vars.DISCORD_RELEASE_ROLE }}
