@@ -12,3 +12,5 @@ all your sites. This repository collects ideas and problems; it does not hold th
 
 Tout est public ici : n'écrivez rien de personnel. / Everything here is public: do not write anything
 personal.
+
+[Terms of use / Conditions d'utilisation](./TERMS.md)
